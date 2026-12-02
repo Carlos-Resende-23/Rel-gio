@@ -159,6 +159,38 @@ export function iniciarCronometro() {
     salvarEstado()
   })
 
+  document.addEventListener("keydown", (event) => {
+    if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) {
+      return
+    }
+
+    const elemento = event.target
+    if (
+      elemento instanceof HTMLInputElement ||
+      elemento instanceof HTMLTextAreaElement ||
+      elemento instanceof HTMLSelectElement ||
+      elemento instanceof HTMLButtonElement ||
+      elemento.isContentEditable
+    ) {
+      return
+    }
+
+    if (event.code === "Space") {
+      event.preventDefault()
+      if (!btnPausar.disabled) {
+        btnPausar.click()
+      } else if (!btnIniciar.disabled) {
+        btnIniciar.click()
+      }
+      return
+    }
+
+    if (event.key.toLowerCase() === "l" && !btnVolta.disabled) {
+      event.preventDefault()
+      btnVolta.click()
+    }
+  })
+
   window.addEventListener("pagehide", salvarEstado)
 
   carregarEstado()

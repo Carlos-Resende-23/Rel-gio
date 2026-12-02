@@ -316,6 +316,41 @@ export function iniciarTemporizador() {
     },
   )
 
+  document.addEventListener("keydown", (event) => {
+    if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) {
+      return
+    }
+
+    const elemento = event.target
+    if (
+      elemento instanceof HTMLInputElement ||
+      elemento instanceof HTMLTextAreaElement ||
+      elemento instanceof HTMLSelectElement ||
+      elemento instanceof HTMLButtonElement ||
+      elemento.isContentEditable
+    ) {
+      return
+    }
+
+    if (event.code === "Space") {
+      event.preventDefault()
+      if (!btnPausarTemporizador.disabled) {
+        btnPausarTemporizador.click()
+      } else if (!btnIniciarTemporizador.disabled) {
+        btnIniciarTemporizador.click()
+      }
+      return
+    }
+
+    if (
+      event.key.toLowerCase() === "r" &&
+      !btnReiniciarTemporizador.disabled
+    ) {
+      event.preventDefault()
+      btnReiniciarTemporizador.click()
+    }
+  })
+
   function carregarEstado() {
     const estadoTemporizador = lerEstadoArmazenado().temporizador
     if (!estadoTemporizador) {
