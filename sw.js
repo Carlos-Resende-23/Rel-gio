@@ -1,4 +1,4 @@
-const CACHE_NAME = "relogio-v3"
+const CACHE_NAME = "relogio-v4"
 
 const APP_SHELL = [
   "./",
@@ -35,33 +35,39 @@ self.addEventListener("activate", (event) => {
   self.clients.claim()
 })
 
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") {
+    self.skipWaiting()
+  }
+})
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") {
     return
   }
 
-  if (event.request.mode === "navigate") {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match("./index.html")),
-    )
-    return
-  }
-
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const network = fetch(event.request)
-        .then((response) => {
-          if (response.ok && event.request.url.startsWith(self.location.origin)) {
-            const copy = response.clone()
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, copy)
-            })
-          }
-          return response
-        })
-        .catch(() => cached)
+    fetch(event.request)
+      .then((response) => {
+        if (response.ok && event.request.url.startsWith(self.location.origin)) {
+          const copy = response.clone()
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, copy)
+          })
+        }
+        return response
+      })
+      .catch(async () => {
+        const cached = await caches.match(event.request)
+        if (cached) {
+          return cached
+        }
 
-      return cached || network
-    }),
+        if (event.request.mode === "navigate") {
+          return caches.match("./index.html")
+        }
+
+        return Response.error()
+      }),
   )
 })

@@ -58,6 +58,33 @@ body {
   transition: background 0.3s ease, color 0.3s ease;
 }
 
+.aviso-atualizacao {
+  position: fixed;
+  z-index: 1000;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 40px);
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--button-border);
+  border-radius: 14px;
+  background: var(--panel-strong);
+  color: var(--text-color);
+  box-shadow: 0 12px 30px var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.aviso-atualizacao[hidden] {
+  display: none;
+}
+
+.aviso-atualizacao button {
+  margin: 0;
+  white-space: nowrap;
+}
+
 button,
 input {
   transition:
