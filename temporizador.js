@@ -15,6 +15,9 @@ export function iniciarTemporizador() {
   const btnNotificacoesTemporizador = document.getElementById(
     "notificacoes-temporizador",
   )
+  const botoesPredefinicao = document.querySelectorAll(
+    ".predefinicao-temporizador",
+  )
 
   let tempoTemporizador = 0
   let intervaloTemporizador = null
@@ -172,7 +175,39 @@ export function iniciarTemporizador() {
     horasTemporizador.disabled = temporizadorAtivo
     minutosTemporizador.disabled = temporizadorAtivo
     segundosTemporizador.disabled = temporizadorAtivo
+    botoesPredefinicao.forEach((botao) => {
+      botao.disabled = temporizadorAtivo
+    })
+    atualizarPredefinicaoAtiva()
   }
+
+  function atualizarPredefinicaoAtiva() {
+    const tempoAtual = obterTempoTemporizador()
+
+    botoesPredefinicao.forEach((botao) => {
+      const minutos = Number(botao.dataset.minutos)
+      const ativa = tempoAtual === minutos * 60 * 1000
+      botao.classList.toggle("ativa", ativa)
+      botao.setAttribute("aria-pressed", String(ativa))
+    })
+  }
+
+  botoesPredefinicao.forEach((botao) => {
+    botao.addEventListener("click", () => {
+      if (intervaloTemporizador !== null) {
+        return
+      }
+
+      esconderAvisoTemporizador()
+      horasTemporizador.value = "0"
+      minutosTemporizador.value = String(botao.dataset.minutos)
+      segundosTemporizador.value = "0"
+      tempoTemporizador = obterTempoTemporizador()
+      notificacaoJaEnviada = false
+      atualizarTemporizador()
+      salvarEstado()
+    })
+  })
 
   function atualizarTemporizador() {
     const horas = Math.floor(tempoTemporizador / 3600000)
