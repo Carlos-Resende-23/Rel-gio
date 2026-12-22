@@ -24,6 +24,9 @@ export function iniciarTemporizador() {
   let avisoTemporizadorTimer = null
   let audioTemporizadorAtivado = true
   let audioContext = null
+  const osciladoresAlarme = new Set()
+  const duracaoAlarmeMs = 8000
+  const duracaoAlarmeSegundos = duracaoAlarmeMs / 1000
   let fimTemporizador = 0
   let notificacaoJaEnviada = false
   let ultimoSalvamento = 0
@@ -79,27 +82,48 @@ export function iniciarTemporizador() {
     const oscillator = context.createOscillator()
     const gainNode = context.createGain()
     const inicio = context.currentTime
-    const duracaoBipe = 0.3
-    const intervaloBipe = 0.4
-    const frequencias = [880, 660, 880, 660]
+    const duracaoCiclo = 4
 
-    oscillator.type = "triangle"
-    frequencias.forEach((frequencia, indice) => {
-      const inicioBipe = inicio + indice * intervaloBipe
-      gainNode.gain.setValueAtTime(0.0001, inicioBipe)
-      gainNode.gain.linearRampToValueAtTime(0.16, inicioBipe + 0.01)
-      gainNode.gain.setValueAtTime(0.16, inicioBipe + duracaoBipe - 0.02)
-      gainNode.gain.exponentialRampToValueAtTime(
+    oscillator.type = "sawtooth"
+    gainNode.gain.setValueAtTime(0.0001, inicio)
+    gainNode.gain.linearRampToValueAtTime(0.12, inicio + 0.08)
+
+    for (let ciclo = 0; ciclo < 2; ciclo += 1) {
+      const inicioCiclo = inicio + ciclo * duracaoCiclo
+
+      oscillator.frequency.setValueAtTime(650, inicioCiclo)
+      oscillator.frequency.linearRampToValueAtTime(1200, inicioCiclo + 1)
+      oscillator.frequency.linearRampToValueAtTime(650, inicioCiclo + 2)
+      oscillator.frequency.linearRampToValueAtTime(1200, inicioCiclo + 3)
+      oscillator.frequency.linearRampToValueAtTime(650, inicioCiclo + 4)
+
+      gainNode.gain.setValueAtTime(0.12, inicioCiclo)
+      gainNode.gain.setValueAtTime(0.12, inicioCiclo + duracaoCiclo - 0.08)
+      gainNode.gain.linearRampToValueAtTime(
         0.0001,
-        inicioBipe + duracaoBipe,
+        inicioCiclo + duracaoCiclo,
       )
-      oscillator.frequency.setValueAtTime(frequencia, inicioBipe)
-    })
+    }
 
     oscillator.connect(gainNode)
     gainNode.connect(context.destination)
+    osciladoresAlarme.add(oscillator)
+    oscillator.addEventListener("ended", () => {
+      osciladoresAlarme.delete(oscillator)
+    })
     oscillator.start(inicio)
-    oscillator.stop(inicio + (frequencias.length - 1) * intervaloBipe + duracaoBipe)
+    oscillator.stop(inicio + duracaoAlarmeSegundos)
+  }
+
+  function pararAlarmeTemporizador() {
+    osciladoresAlarme.forEach((oscillator) => {
+      try {
+        oscillator.stop()
+      } catch {
+        // O oscilador pode ter terminado antes do clique de silenciar.
+      }
+    })
+    osciladoresAlarme.clear()
   }
 
   function atualizarBotaoNotificacoes() {
@@ -262,7 +286,7 @@ export function iniciarTemporizador() {
     avisoTemporizadorTimer = setTimeout(() => {
       avisoTemporizador.classList.remove("visible")
       avisoTemporizador.hidden = true
-    }, 2500)
+    }, duracaoAlarmeMs)
 
     tocarAlarmeTemporizador()
   }
@@ -271,6 +295,7 @@ export function iniciarTemporizador() {
     clearTimeout(avisoTemporizadorTimer)
     avisoTemporizador.classList.remove("visible")
     avisoTemporizador.hidden = true
+    pararAlarmeTemporizador()
   }
 
   function atualizarBotaoSilenciarTemporizador() {
@@ -341,6 +366,9 @@ export function iniciarTemporizador() {
 
   btnSilenciarTemporizador.addEventListener("click", () => {
     audioTemporizadorAtivado = !audioTemporizadorAtivado
+    if (!audioTemporizadorAtivado) {
+      esconderAvisoTemporizador()
+    }
     atualizarBotaoSilenciarTemporizador()
     salvarEstado()
   })
