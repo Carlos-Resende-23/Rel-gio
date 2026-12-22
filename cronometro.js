@@ -20,6 +20,15 @@ export function iniciarCronometro() {
   let inicioCronometro = 0
   let tempoPausado = 0
   let intervalo = null
+  let ultimoSalvamento = 0
+
+  function salvarEstadoPeriodico() {
+    const agora = Date.now()
+    if (agora - ultimoSalvamento >= 1000) {
+      ultimoSalvamento = agora
+      salvarEstado()
+    }
+  }
 
   function salvarEstado() {
     atualizarEstado("cronometro", {
@@ -95,7 +104,7 @@ export function iniciarCronometro() {
         tempoCronometro = Date.now() - inicioCronometro
         tempoPausado = tempoCronometro
         atualizarCronometro()
-        salvarEstado()
+        salvarEstadoPeriodico()
       }, 10)
     }
 
@@ -117,6 +126,7 @@ export function iniciarCronometro() {
     intervalo = setInterval(() => {
       tempoCronometro = Date.now() - inicioCronometro
       atualizarCronometro()
+      salvarEstadoPeriodico()
     }, 10)
     atualizarBotoesCronometro()
     salvarEstado()

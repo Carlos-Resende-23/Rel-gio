@@ -1,4 +1,4 @@
-const CACHE_NAME = "relogio-v5"
+const CACHE_NAME = "relogio-v6"
 
 const APP_SHELL = [
   "./",

@@ -26,6 +26,15 @@ export function iniciarTemporizador() {
   let audioContext = null
   let fimTemporizador = 0
   let notificacaoJaEnviada = false
+  let ultimoSalvamento = 0
+
+  function salvarEstadoPeriodico() {
+    const agora = Date.now()
+    if (agora - ultimoSalvamento >= 1000) {
+      ultimoSalvamento = agora
+      salvarEstado()
+    }
+  }
 
   function salvarEstado() {
     atualizarEstado("temporizador", {
@@ -296,7 +305,7 @@ export function iniciarTemporizador() {
     intervaloTemporizador = setInterval(() => {
       tempoTemporizador = Math.max(0, fimTemporizador - Date.now())
       atualizarTemporizador()
-      salvarEstado()
+      salvarEstadoPeriodico()
 
       if (tempoTemporizador === 0) {
         finalizarTemporizador()
@@ -414,7 +423,7 @@ export function iniciarTemporizador() {
         intervaloTemporizador = setInterval(() => {
           tempoTemporizador = Math.max(0, fimTemporizador - Date.now())
           atualizarTemporizador()
-          salvarEstado()
+          salvarEstadoPeriodico()
 
           if (tempoTemporizador === 0) {
             finalizarTemporizador()
