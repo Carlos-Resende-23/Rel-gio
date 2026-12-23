@@ -14,6 +14,7 @@ export function iniciarCronometro() {
   const btnVolta = document.getElementById("volta")
   const btnLimparVoltas = document.getElementById("limpar-voltas")
   const listaVoltas = document.getElementById("lista-voltas")
+  const container = document.querySelector(".cronometro-container")
   const voltas = []
 
   let tempoCronometro = 0
@@ -169,7 +170,22 @@ export function iniciarCronometro() {
     salvarEstado()
   })
 
-  document.addEventListener("keydown", (event) => {
+  container.tabIndex = -1
+
+  container.addEventListener("pointerdown", (event) => {
+    if (
+      event.target instanceof HTMLButtonElement ||
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLTextAreaElement ||
+      event.target instanceof HTMLSelectElement
+    ) {
+      return
+    }
+
+    container.focus()
+  })
+
+  container.addEventListener("keydown", (event) => {
     if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) {
       return
     }

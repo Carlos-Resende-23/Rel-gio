@@ -18,6 +18,7 @@ export function iniciarTemporizador() {
   const botoesPredefinicao = document.querySelectorAll(
     ".predefinicao-temporizador",
   )
+  const container = document.querySelector(".temporizador-container")
 
   let tempoTemporizador = 0
   let intervaloTemporizador = null
@@ -388,7 +389,22 @@ export function iniciarTemporizador() {
     },
   )
 
-  document.addEventListener("keydown", (event) => {
+  container.tabIndex = -1
+
+  container.addEventListener("pointerdown", (event) => {
+    if (
+      event.target instanceof HTMLButtonElement ||
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLTextAreaElement ||
+      event.target instanceof HTMLSelectElement
+    ) {
+      return
+    }
+
+    container.focus()
+  })
+
+  container.addEventListener("keydown", (event) => {
     if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) {
       return
     }
