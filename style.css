@@ -156,6 +156,19 @@ button svg {
   flex-wrap: wrap;
 }
 
+.painel-secundario {
+  width: min(1440px, 100%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.painel-secundario .cronometro-container,
+.painel-secundario .temporizador-container {
+  width: 100%;
+}
+
 .temporizador-container {
   width: min(700px, 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -466,6 +479,20 @@ button svg {
   letter-spacing: 2px;
 }
 
+.cronometro-container h2,
+.temporizador-container h2 {
+  margin: 2px 0 10px;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+.cronometro-container .titulo-voltas {
+  margin: 14px 0 0;
+  font-size: 14px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
 #horas,
 #minutos,
 #segundos {
@@ -546,6 +573,12 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+@media (max-width: 900px) {
+  .painel-secundario {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 600px) {
   body {
     padding: 12px;
@@ -571,8 +604,11 @@ button:focus-visible {
   }
 
   .tempo .bloco > span:not(.label) {
-    margin: 8px;
-    padding: 12px;
+    width: 72px;
+    min-width: 0;
+    margin: 8px 0;
+    padding: 10px 6px;
+    box-sizing: border-box;
   }
 
   #horas,

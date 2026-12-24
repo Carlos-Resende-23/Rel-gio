@@ -13,6 +13,7 @@
     <div id="aviso-atualizacao" class="aviso-atualizacao" role="status" hidden>
       <span>Uma nova versão está disponível.</span>
       <button id="atualizar-aplicativo" type="button">Atualizar</button>
+      </div>
     </div>
 
     <div class="relogio">
@@ -37,57 +38,58 @@
       <div id="data"></div>
     </div>
 
-    <div class="cronometro-container">
-      <h2>Cronômetro</h2>
+    <div class="painel-secundario">
+      <div class="cronometro-container">
+        <h2>Cronômetro</h2>
 
-      <p id="cronometro">
-        <span id="tempo-principal">00:00:00</span
-        ><span class="milissegundos">.000</span>
-      </p>
+        <p id="cronometro">
+          <span id="tempo-principal">00:00:00</span
+          ><span class="milissegundos">.000</span>
+        </p>
 
-      <div class="botoes-cronometro">
-        <button
-          id="iniciar"
-          aria-label="Iniciar cronômetro"
-          aria-keyshortcuts="Space"
-          title="Iniciar cronômetro (Espaço)"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z"></path>
-          </svg>
-        </button>
-        <button
-          id="pausar"
-          aria-label="Pausar cronômetro"
-          aria-keyshortcuts="Space"
-          title="Pausar cronômetro (Espaço)"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
-          </svg>
-        </button>
-        <button
-          id="reiniciar"
-          aria-label="Reiniciar cronômetro"
-          title="Reiniciar cronômetro"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M12 5a7 7 0 1 1-6.7 9H2.8A10 10 0 1 0 12 2v3zm-8 1h6v6H8V8H4z"></path>
-          </svg>
-        </button>
+        <div class="botoes-cronometro">
+          <button
+            id="iniciar"
+            aria-label="Iniciar cronômetro"
+            aria-keyshortcuts="Space"
+            title="Iniciar cronômetro (Espaço)"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+          </button>
+          <button
+            id="pausar"
+            aria-label="Pausar cronômetro"
+            aria-keyshortcuts="Space"
+            title="Pausar cronômetro (Espaço)"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+            </svg>
+          </button>
+          <button
+            id="reiniciar"
+            aria-label="Reiniciar cronômetro"
+            title="Reiniciar cronômetro"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 5a7 7 0 1 1-6.7 9H2.8A10 10 0 1 0 12 2v3zm-8 1h6v6H8V8H4z"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="botoes-voltas">
+          <button id="volta" aria-keyshortcuts="L" title="Registrar volta (L)">
+            Volta
+          </button>
+          <button id="limpar-voltas">Limpar voltas</button>
+        </div>
+        <h2 class="titulo-voltas">Voltas</h2>
+        <ul id="lista-voltas"></ul>
       </div>
-      <div class="botoes-voltas">
-        <button id="volta" aria-keyshortcuts="L" title="Registrar volta (L)">
-          Volta
-        </button>
-        <button id="limpar-voltas">Limpar voltas</button>
-      </div>
-      <h2>VOLTAS:</h2>
-      <ul id="lista-voltas"></ul>
-    </div>
 
-    <div class="temporizador-container">
-      <h2>Temporizador</h2>
+      <div class="temporizador-container">
+        <h2>Temporizador</h2>
 
       <div class="campos-temporizador">
         <label>
@@ -194,6 +196,7 @@
         >
           🔔
         </button>
+      </div>
       </div>
     </div>
 
