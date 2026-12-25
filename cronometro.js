@@ -14,6 +14,7 @@ export function iniciarCronometro() {
   const btnVolta = document.getElementById("volta")
   const btnLimparVoltas = document.getElementById("limpar-voltas")
   const listaVoltas = document.getElementById("lista-voltas")
+  const statusCronometro = document.getElementById("status-cronometro")
   const container = document.querySelector(".cronometro-container")
   const voltas = []
 
@@ -130,6 +131,7 @@ export function iniciarCronometro() {
       salvarEstadoPeriodico()
     }, 10)
     atualizarBotoesCronometro()
+    statusCronometro.textContent = "Cronômetro iniciado"
     salvarEstado()
   })
 
@@ -142,6 +144,7 @@ export function iniciarCronometro() {
     intervalo = null
     tempoPausado = tempoCronometro
     atualizarBotoesCronometro()
+    statusCronometro.textContent = "Cronômetro pausado"
     salvarEstado()
   })
 
@@ -151,6 +154,7 @@ export function iniciarCronometro() {
     tempoCronometro = 0
     tempoPausado = 0
     atualizarCronometro()
+    statusCronometro.textContent = "Cronômetro reiniciado"
     salvarEstado()
   })
 

@@ -13,7 +13,6 @@
     <div id="aviso-atualizacao" class="aviso-atualizacao" role="status" hidden>
       <span>Uma nova versão está disponível.</span>
       <button id="atualizar-aplicativo" type="button">Atualizar</button>
-      </div>
     </div>
 
     <div class="relogio">
@@ -41,6 +40,7 @@
     <div class="painel-secundario">
       <div class="cronometro-container">
         <h2>Cronômetro</h2>
+        <p id="status-cronometro" class="sr-only" aria-live="polite"></p>
 
         <p id="cronometro">
           <span id="tempo-principal">00:00:00</span
@@ -90,6 +90,7 @@
 
       <div class="temporizador-container">
         <h2>Temporizador</h2>
+        <p id="status-temporizador" class="sr-only" aria-live="polite"></p>
 
       <div class="campos-temporizador">
         <label>

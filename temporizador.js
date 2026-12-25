@@ -15,6 +15,7 @@ export function iniciarTemporizador() {
   const btnNotificacoesTemporizador = document.getElementById(
     "notificacoes-temporizador",
   )
+  const statusTemporizador = document.getElementById("status-temporizador")
   const botoesPredefinicao = document.querySelectorAll(
     ".predefinicao-temporizador",
   )
@@ -181,6 +182,7 @@ export function iniciarTemporizador() {
     fimTemporizador = 0
     mostrarAvisoTemporizador()
     atualizarBotoesTemporizador()
+    statusTemporizador.textContent = "Tempo esgotado"
 
     if (
       !notificacaoJaEnviada &&
@@ -328,6 +330,7 @@ export function iniciarTemporizador() {
 
     fimTemporizador = Date.now() + tempoTemporizador
     notificacaoJaEnviada = false
+    statusTemporizador.textContent = "Temporizador iniciado"
     intervaloTemporizador = setInterval(() => {
       tempoTemporizador = Math.max(0, fimTemporizador - Date.now())
       atualizarTemporizador()
@@ -351,6 +354,7 @@ export function iniciarTemporizador() {
     intervaloTemporizador = null
     fimTemporizador = 0
     atualizarBotoesTemporizador()
+    statusTemporizador.textContent = "Temporizador pausado"
     salvarEstado()
   })
 
@@ -362,6 +366,7 @@ export function iniciarTemporizador() {
     notificacaoJaEnviada = false
     esconderAvisoTemporizador()
     atualizarTemporizador()
+    statusTemporizador.textContent = "Temporizador reiniciado"
     salvarEstado()
   })
 
@@ -417,6 +422,13 @@ export function iniciarTemporizador() {
       elemento instanceof HTMLButtonElement ||
       elemento.isContentEditable
     ) {
+      return
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault()
+      esconderAvisoTemporizador()
+      statusTemporizador.textContent = "Alarme silenciado"
       return
     }
 
@@ -487,6 +499,26 @@ export function iniciarTemporizador() {
       if (tempoTemporizador === 0) {
         finalizarTemporizador()
       }
+    }
+  })
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || event.repeat) {
+      return
+    }
+
+    if (
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLTextAreaElement ||
+      event.target instanceof HTMLSelectElement ||
+      event.target.isContentEditable
+    ) {
+      return
+    }
+
+    if (!avisoTemporizador.hidden) {
+      esconderAvisoTemporizador()
+      statusTemporizador.textContent = "Alarme silenciado"
     }
   })
 
